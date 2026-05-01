@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eunice Thiru | Executive Virtual Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #2d5a3d;
+    --forest-dark: #1e3d2a;
+    --forest-mid: #3d7a52;
+    --sage: #8fbc9a;
+    --sage-light: #c8dcc d;
+    --sand: #c4a882;
+    --cream: #f5f0e8;
+    --cream-dark: #ede8dd;
+    --text-dark: #1a2820;
+    --text-mid: #3d5244;
+    --text-light: #6b8573;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 1.2rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(45,90,61,0.1);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 600;
+    color: var(--forest);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--text-mid);
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--forest); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 6rem 0 0;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 70% at 80% 50%, rgba(45,90,61,0.08) 0%, transparent 70%);
+  }
+  .hero-left {
+    padding: 4rem 3rem 4rem 5rem;
+    animation: fadeUp 1s ease both;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--forest); color: var(--cream);
+    font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 0.4rem 1rem; border-radius: 2rem;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 300; line-height: 1.05;
+    color: var(--forest-dark);
+    margin-bottom: 0.5rem;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--forest-mid);
+  }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 300; font-style: italic;
+    color: var(--text-light); margin-bottom: 2rem;
+  }
+  .hero-desc {
+    font-size: 0.95rem; line-height: 1.8;
+    color: var(--text-mid); max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--forest); color: var(--cream);
+    padding: 0.9rem 2rem; border-radius: 3rem;
+    text-decoration: none; font-size: 0.88rem;
+    font-weight: 500; letter-spacing: 0.05em;
+    transition: all 0.3s; border: 2px solid var(--forest);
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    background: var(--forest-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(45,90,61,0.25);
+  }
+  .btn-outline {
+    background: transparent; color: var(--forest);
+    padding: 0.9rem 2rem; border-radius: 3rem;
+    text-decoration: none; font-size: 0.88rem;
+    font-weight: 500; letter-spacing: 0.05em;
+    transition: all 0.3s; border: 2px solid var(--forest);
+    display: inline-block;
+  }
+  .btn-outline:hover {
+    background: var(--forest); color: var(--cream);
+    transform: translateY(-2px);
+  }
+
+  .hero-right {
+    display: flex; align-items: center; justify-content: center;
+    padding: 4rem 5rem 4rem 2rem;
+    animation: fadeUp 1s 0.3s ease both;
+    position: relative;
+  }
+  .hero-image-wrap {
+    position: relative; width: 380px; height: 480px;
+  }
+  .hero-image-bg {
+    position: absolute; inset: 20px -20px -20px 20px;
+    background: var(--forest); border-radius: 2rem; opacity: 0.15;
+  }
+  .hero-image-card {
+    position: relative; width: 100%; height: 100%;
+    background: var(--forest);
+    border-radius: 2rem; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-initials {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 9rem; font-weight: 300;
+    color: rgba(245,240,232,0.2);
+    line-height: 1;
+    position: absolute;
+  }
+  .hero-image-content {
+    text-align: center; color: var(--cream); position: relative; z-index: 1;
+    padding: 2rem;
+  }
+  .hero-image-content .big-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 400; margin-bottom: 0.5rem;
+  }
+  .hero-image-content .role-badge {
+    background: rgba(245,240,232,0.15);
+    border: 1px solid rgba(245,240,232,0.3);
+    padding: 0.4rem 1.2rem; border-radius: 2rem;
+    font-size: 0.78rem; letter-spacing: 0.1em;
+    text-transform: uppercase; font-weight: 500;
+    margin-bottom: 2rem; display: inline-block;
+  }
+  .stats-row {
+    display: flex; gap: 1.5rem; justify-content: center;
+    margin-top: 1rem;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 600; line-height: 1;
+    color: var(--sand);
+  }
+  .stat-label { font-size: 0.7rem; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.2rem; }
+
+  /* ── ABOUT ── */
+  .about {
+    padding: 6rem 5rem;
+    display: grid; grid-template-columns: 1fr 1.4fr;
+    gap: 5rem; align-items: center;
+    background: var(--cream-dark);
+  }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--forest-mid); font-weight: 500; margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .section-label::before {
+    content: ''; width: 2rem; height: 1px; background: var(--forest-mid);
+  }
+  .about-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 3.5vw, 3.5rem);
+    font-weight: 300; line-height: 1.2;
+    color: var(--forest-dark); margin-bottom: 1.5rem;
+  }
+  .about-title em { font-style: italic; color: var(--forest-mid); }
+  .about-text {
+    font-size: 0.95rem; line-height: 1.9;
+    color: var(--text-mid); margin-bottom: 1rem;
+  }
+  .about-motto {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-style: italic;
+    color: var(--forest); border-left: 3px solid var(--sand);
+    padding-left: 1.2rem; margin-top: 1.5rem;
+  }
+  .about-right { display: flex; flex-direction: column; gap: 1rem; }
+  .value-card {
+    background: var(--cream); border-radius: 1rem;
+    padding: 1.4rem 1.8rem;
+    border: 1px solid rgba(45,90,61,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .value-card:hover {
+    transform: translateX(6px);
+    box-shadow: -4px 4px 20px rgba(45,90,61,0.08);
+  }
+  .value-card h4 {
+    font-size: 0.85rem; font-weight: 500; color: var(--forest);
+    letter-spacing: 0.05em; margin-bottom: 0.4rem;
+  }
+  .value-card p { font-size: 0.88rem; color: var(--text-light); line-height: 1.6; }
+
+  /* ── SKILLS ── */
+  .skills { padding: 6rem 5rem; background: var(--forest-dark); }
+  .skills .section-label { color: var(--sage); }
+  .skills .section-label::before { background: var(--sage); }
+  .skills-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3vw, 3rem); font-weight: 300;
+    color: var(--cream); margin-bottom: 3rem; line-height: 1.2;
+  }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-card {
+    background: rgba(245,240,232,0.06);
+    border: 1px solid rgba(245,240,232,0.12);
+    border-radius: 1.2rem; padding: 1.8rem;
+    transition: all 0.3s;
+  }
+  .skill-card:hover {
+    background: rgba(245,240,232,0.1);
+    transform: translateY(-4px);
+    border-color: rgba(196,168,130,0.4);
+  }
+  .skill-icon {
+    font-size: 1.6rem; margin-bottom: 1rem;
+  }
+  .skill-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 400;
+    color: var(--cream); margin-bottom: 1rem;
+  }
+  .skill-list { list-style: none; }
+  .skill-list li {
+    font-size: 0.83rem; color: rgba(245,240,232,0.65);
+    padding: 0.3rem 0;
+    border-bottom: 1px solid rgba(245,240,232,0.06);
+    line-height: 1.5;
+  }
+  .skill-list li:last-child { border-bottom: none; }
+
+  /* ── SERVICES ── */
+  .services { padding: 6rem 5rem; background: var(--cream); }
+  .services-header { margin-bottom: 3rem; }
+  .services-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3vw, 3rem); font-weight: 300;
+    color: var(--forest-dark); line-height: 1.2;
+  }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .service-card {
+    background: var(--cream-dark);
+    border-radius: 1.5rem; padding: 2rem;
+    border: 1px solid rgba(45,90,61,0.08);
+    transition: all 0.35s; position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+    background: var(--forest);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.35s;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(45,90,61,0.12);
+  }
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300; line-height: 1;
+    color: rgba(45,90,61,0.1); margin-bottom: 0.5rem;
+  }
+  .service-card h3 {
+    font-size: 0.95rem; font-weight: 500;
+    color: var(--forest); margin-bottom: 1rem;
+    letter-spacing: 0.03em;
+  }
+  .service-card ul { list-style: none; }
+  .service-card ul li {
+    font-size: 0.85rem; color: var(--text-mid);
+    padding: 0.3rem 0; display: flex; align-items: flex-start; gap: 0.5rem;
+  }
+  .service-card ul li::before {
+    content: '→'; color: var(--sand); font-size: 0.75rem; margin-top: 0.05rem; flex-shrink: 0;
+  }
+
+  /* ── WORK SAMPLES ── */
+  .work { padding: 6rem 5rem; background: var(--cream-dark); }
+  .work-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3vw, 3rem); font-weight: 300;
+    color: var(--forest-dark); margin-bottom: 3rem; line-height: 1.2;
+  }
+  .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .work-card {
+    background: var(--cream); border-radius: 1.5rem;
+    overflow: hidden; border: 1px solid rgba(45,90,61,0.1);
+    transition: all 0.35s;
+  }
+  .work-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(45,90,61,0.1);
+  }
+  .work-card-header {
+    background: var(--forest); padding: 1.5rem 2rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .work-card-icon { font-size: 1.5rem; }
+  .work-card-header h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 400; color: var(--cream);
+  }
+  .work-card-body { padding: 1.8rem 2rem; }
+  .work-card-body p {
+    font-size: 0.88rem; color: var(--text-mid); line-height: 1.7; margin-bottom: 1rem;
+  }
+  .work-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag {
+    background: rgba(45,90,61,0.08); color: var(--forest);
+    padding: 0.3rem 0.8rem; border-radius: 2rem;
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.05em;
+  }
+
+  /* ── TOOLS ── */
+  .tools { padding: 5rem 5rem; background: var(--forest); }
+  .tools .section-label { color: var(--sand); }
+  .tools .section-label::before { background: var(--sand); }
+  .tools-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 2.5vw, 2.5rem); font-weight: 300;
+    color: var(--cream); margin-bottom: 2.5rem;
+  }
+  .tools-grid {
+    display: flex; flex-wrap: wrap; gap: 1rem;
+  }
+  .tool-pill {
+    background: rgba(245,240,232,0.1);
+    border: 1px solid rgba(245,240,232,0.2);
+    color: var(--cream); padding: 0.6rem 1.4rem;
+    border-radius: 2rem; font-size: 0.85rem; font-weight: 400;
+    transition: all 0.3s; cursor: default;
+  }
+  .tool-pill:hover {
+    background: rgba(196,168,130,0.2);
+    border-color: var(--sand); color: var(--sand);
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { padding: 6rem 5rem; background: var(--cream); }
+  .testimonials-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3vw, 3rem); font-weight: 300;
+    color: var(--forest-dark); margin-bottom: 3rem; line-height: 1.2;
+  }
+  .testimonials-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .testimonial-card {
+    background: var(--cream-dark); border-radius: 1.5rem;
+    padding: 2.5rem; border: 1px solid rgba(45,90,61,0.1);
+    position: relative; transition: all 0.35s;
+  }
+  .testimonial-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(45,90,61,0.1);
+  }
+  .quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem; line-height: 0.8; color: var(--sand);
+    opacity: 0.4; margin-bottom: 0.5rem;
+  }
+  .testimonial-text {
+    font-size: 0.92rem; line-height: 1.8; color: var(--text-mid);
+    font-style: italic; margin-bottom: 1.5rem;
+  }
+  .stars { color: var(--sand); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 0.1em; }
+  .testimonial-author strong {
+    display: block; font-size: 0.95rem; font-weight: 500; color: var(--forest);
+  }
+  .testimonial-author span { font-size: 0.82rem; color: var(--text-light); }
+
+  /* ── CONTACT ── */
+  .contact {
+    padding: 6rem 5rem;
+    background: var(--forest-dark);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  .contact-left .section-label { color: var(--sage); }
+  .contact-left .section-label::before { background: var(--sage); }
+  .contact-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 3.5vw, 4rem); font-weight: 300;
+    color: var(--cream); line-height: 1.1; margin-bottom: 1.5rem;
+  }
+  .contact-title em { font-style: italic; color: var(--sand); }
+  .contact-desc { font-size: 0.95rem; color: rgba(245,240,232,0.65); line-height: 1.8; }
+  .contact-right { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 1.2rem;
+    padding: 1.2rem 1.5rem;
+    background: rgba(245,240,232,0.06);
+    border: 1px solid rgba(245,240,232,0.1);
+    border-radius: 1rem;
+    text-decoration: none; color: var(--cream);
+    transition: all 0.3s;
+  }
+  .contact-item:hover {
+    background: rgba(245,240,232,0.1);
+    border-color: rgba(196,168,130,0.4);
+    transform: translateX(4px);
+  }
+  .contact-icon { font-size: 1.3rem; flex-shrink: 0; }
+  .contact-info strong { display: block; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sand); margin-bottom: 0.2rem; }
+  .contact-info span { font-size: 0.92rem; opacity: 0.85; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--forest-dark); border-top: 1px solid rgba(245,240,232,0.08);
+    padding: 2rem 5rem; text-align: center;
+    font-size: 0.82rem; color: rgba(245,240,232,0.4);
+  }
+  footer span { color: var(--sand); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding-top: 5rem; text-align: center; }
+    .hero-left { padding: 3rem 2rem 1rem; }
+    .hero-right { padding: 1rem 2rem 3rem; }
+    .hero-image-wrap { width: 280px; height: 360px; }
+    .hero-desc { margin: 0 auto 2rem; }
+    .hero-cta { justify-content: center; }
+    .about { grid-template-columns: 1fr; padding: 4rem 2rem; gap: 3rem; }
+    .skills { padding: 4rem 2rem; }
+    .services { padding: 4rem 2rem; }
+    .work { padding: 4rem 2rem; }
+    .work-grid { grid-template-columns: 1fr; }
+    .tools { padding: 4rem 2rem; }
+    .testimonials { padding: 4rem 2rem; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .contact { grid-template-columns: 1fr; padding: 4rem 2rem; gap: 3rem; }
+    footer { padding: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Eunice Thiru</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">Executive Virtual Assistant</span>
+    <h1>Eunice<br><em>Thiru</em></h1>
+    <p class="hero-subtitle">Your Strategic Partner in Executive Support</p>
+    <p class="hero-desc">Organized, proactive, and results-driven — I help CEOs, entrepreneurs, and busy professionals reclaim their time and grow their businesses through seamless executive support.</p>
+    <div class="hero-cta">
+      <a href="mailto:eunicethiruva@gmail.com" class="btn-primary">Work With Me</a>
+      <a href="#services" class="btn-outline">My Services</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-image-wrap">
+      <div class="hero-image-bg"></div>
+      <div class="hero-image-card">
+        <div class="hero-initials">ET</div>
+        <div class="hero-image-content">
+          <div class="big-name">Eunice Thiru</div>
+          <div class="role-badge">Executive VA</div>
+          <div class="stats-row">
+            <div class="stat">
+              <div class="stat-num">1+</div>
+              <div class="stat-label">Years Exp.</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">50+</div>
+              <div class="stat-label">Tasks Done</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">100%</div>
+              <div class="stat-label">Discreet</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left reveal">
+    <div class="section-label">About Me</div>
+    <h2 class="about-title">Excellence in every task.<br><em>Integrity in every interaction.</em></h2>
+    <p class="about-text">I am a highly organized and proactive Executive Virtual Assistant with over 1 year of experience supporting CEOs, entrepreneurs, and busy professionals. I specialize in streamlining operations, managing complex calendars, and coordinating high-level communications.</p>
+    <p class="about-text">With a strong background in administrative support, executive coordination, client relationship management, and digital tools proficiency, I bring a blend of creativity and precision to every task.</p>
+    <p class="about-motto">"My goal is to be the reliable right-hand partner who anticipates needs, solves problems efficiently, and helps leaders focus on growth."</p>
+  </div>
+  <div class="about-right reveal">
+    <div class="value-card">
+      <h4>🗓 Organized</h4>
+      <p>Complex calendars, inboxes, and schedules managed with precision — no conflict, no chaos.</p>
+    </div>
+    <div class="value-card">
+      <h4>⚡ Proactive</h4>
+      <p>I anticipate needs before they arise, keeping operations running smoothly at all times.</p>
+    </div>
+    <div class="value-card">
+      <h4>🔒 Reliable & Discreet</h4>
+      <p>100% confidentiality on all sensitive information. You can trust me completely.</p>
+    </div>
+    <div class="value-card">
+      <h4>🎯 Results-Driven</h4>
+      <p>Every task is approached with measurable outcomes in mind — efficiency, growth, and impact.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="section-label">Core Competencies</div>
+  <h2 class="skills-title reveal">What I Bring to<br>Your Executive Team</h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">🗂</div>
+      <h3>Admin & Executive Support</h3>
+      <ul class="skill-list">
+        <li>Calendar & inbox management</li>
+        <li>Scheduling meetings & calls</li>
+        <li>Travel & itinerary coordination</li>
+        <li>Document creation & editing</li>
+        <li>Reports & meeting minutes</li>
+        <li>CRM & client databases</li>
+      </ul>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">✉️</div>
+      <h3>Communication & Correspondence</h3>
+      <ul class="skill-list">
+        <li>Professional email handling</li>
+        <li>Drafting & proofreading</li>
+        <li>Client follow-ups & lead nurturing</li>
+        <li>Email templates management</li>
+        <li>CC/BCC team/client updates</li>
+      </ul>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">📋</div>
+      <h3>Project & Task Coordination</h3>
+      <ul class="skill-list">
+        <li>Task tracking: Trello/ClickUp/Notion</li>
+        <li>Daily/weekly/monthly planning</li>
+        <li>Workflow & deadline tracking</li>
+        <li>Team collaboration & reporting</li>
+        <li>SOP documentation</li>
+      </ul>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">💻</div>
+      <h3>Tech & Tools Proficiency</h3>
+      <ul class="skill-list">
+        <li>Google Workspace (Docs, Sheets, Gmail)</li>
+        <li>Microsoft Office (Word, Excel, PPT)</li>
+        <li>Slack, Zoom, Microsoft Teams</li>
+        <li>Canva (design & branded docs)</li>
+        <li>ChatGPT & Grammarly</li>
+        <li>Notion | Trello | ClickUp | Asana</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header reveal">
+    <div class="section-label">What I Offer</div>
+    <h2 class="services-title">Services Tailored to<br>Your Business Needs</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <h3>Administrative Support</h3>
+      <ul>
+        <li>Calendar & Email Management</li>
+        <li>Travel & Meeting Coordination</li>
+        <li>Document Preparation</li>
+        <li>Data Entry & Research</li>
+      </ul>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">02</div>
+      <h3>Content & Marketing Support</h3>
+      <ul>
+        <li>Social Media Management</li>
+        <li>Basic Content Creation</li>
+        <li>Newsletter Setup & Email Campaigns</li>
+        <li>Blog Formatting & Uploading</li>
+      </ul>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">03</div>
+      <h3>Client & Communication Management</h3>
+      <ul>
+        <li>Professional Email Communication</li>
+        <li>Customer Support & Follow-ups</li>
+        <li>CRM Management</li>
+        <li>Inbox & Chat Support</li>
+      </ul>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">04</div>
+      <h3>Project & Task Coordination</h3>
+      <ul>
+        <li>Deadline Tracking & Task Management</li>
+        <li>Team Collaboration Support</li>
+        <li>Process Documentation</li>
+        <li>Workflow Optimization</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WORK SAMPLES -->
+<section class="work" id="work">
+  <div class="section-label">Portfolio Samples</div>
+  <h2 class="work-title reveal">My Work in Action</h2>
+  <div class="work-grid">
+    <div class="work-card reveal">
+      <div class="work-card-header">
+        <div class="work-card-icon">🗓</div>
+        <h3>Calendar Management</h3>
+      </div>
+      <div class="work-card-body">
+        <p>Efficiently managed both personal and executive calendars using Google Calendar and scheduling tools. Tasks included organizing meetings, setting reminders, avoiding conflicts, and coordinating across time zones.</p>
+        <div class="work-tags">
+          <span class="tag">Google Calendar</span>
+          <span class="tag">Calendly</span>
+          <span class="tag">Time Zones</span>
+        </div>
+      </div>
+    </div>
+    <div class="work-card reveal">
+      <div class="work-card-header">
+        <div class="work-card-icon">📧</div>
+        <h3>Email Management</h3>
+      </div>
+      <div class="work-card-body">
+        <p>Organized and managed a cluttered inbox by implementing filters, folders, and labels. Streamlined daily communication, prioritized urgent messages, and maintained a clean, efficient inbox system using Gmail and filters.</p>
+        <div class="work-tags">
+          <span class="tag">Gmail</span>
+          <span class="tag">Filters & Labels</span>
+          <span class="tag">Inbox Zero</span>
+        </div>
+      </div>
+    </div>
+    <div class="work-card reveal">
+      <div class="work-card-header">
+        <div class="work-card-icon">📱</div>
+        <h3>Social Media & Content Planning</h3>
+      </div>
+      <div class="work-card-body">
+        <p>Managed and created content for business social media accounts. Tasks included content planning, designing graphics with Canva, writing captions, scheduling posts, and responding to comments with brand consistency.</p>
+        <div class="work-tags">
+          <span class="tag">Canva</span>
+          <span class="tag">TikTok</span>
+          <span class="tag">Instagram</span>
+          <span class="tag">LinkedIn</span>
+        </div>
+      </div>
+    </div>
+    <div class="work-card reveal">
+      <div class="work-card-header">
+        <div class="work-card-icon">✈️</div>
+        <h3>Travel Itinerary Planning</h3>
+      </div>
+      <div class="work-card-body">
+        <p>Planned and organized detailed travel itineraries for clients, including flights, accommodations, transportation, and activities. Coordinated with service providers to ensure smooth travel experiences and timely confirmations.</p>
+        <div class="work-tags">
+          <span class="tag">Kayak</span>
+          <span class="tag">Booking.com</span>
+          <span class="tag">Itinerary Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="tools">
+  <div class="section-label">Tech Stack</div>
+  <h2 class="tools-title reveal">Tools I Work With</h2>
+  <div class="tools-grid reveal">
+    <span class="tool-pill">Google Workspace</span>
+    <span class="tool-pill">Microsoft Office</span>
+    <span class="tool-pill">Notion</span>
+    <span class="tool-pill">MS Teams</span>
+    <span class="tool-pill">Asana</span>
+    <span class="tool-pill">Calendly</span>
+    <span class="tool-pill">Canva</span>
+    <span class="tool-pill">Kayak</span>
+    <span class="tool-pill">Slack</span>
+    <span class="tool-pill">Zoom</span>
+    <span class="tool-pill">Grammarly</span>
+    <span class="tool-pill">ChatGPT</span>
+    <span class="tool-pill">Google Analytics</span>
+    <span class="tool-pill">TikTok Analytics</span>
+    <span class="tool-pill">Evernote</span>
+    <span class="tool-pill">CapCut</span>
+    <span class="tool-pill">Loom</span>
+    <span class="tool-pill">Booking.com</span>
+    <span class="tool-pill">Todoist</span>
+    <span class="tool-pill">Trello</span>
+    <span class="tool-pill">ClickUp</span>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-label">Client Feedback</div>
+  <h2 class="testimonials-title reveal">What Clients Say</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="quote-mark">"</div>
+      <p class="testimonial-text">Eunice was an exceptional addition to our institution. She handled coordination, scheduling, student records, and financial tracking with remarkable precision and care. She also volunteered her time to teach computer lessons, which had a transformative impact on our students. Her warm professionalism, reliability, and attention to every detail made our operations run smoother than ever.</p>
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-author">
+        <strong>Sis. Purity & Susan</strong>
+        <span>Director & Manager, Daughters of Mary Help of Christians</span>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="quote-mark">"</div>
+      <p class="testimonial-text">Working with Eunice as my virtual assistant was one of the best decisions I made for True Beauty. She seamlessly managed my calendar, handled client communications, coordinated our product launches, and kept our day-to-day operations running without a hitch. She is professional, discreet, and deeply invested in the growth of the business. I would highly recommend her to any CEO who needs a dependable right hand.</p>
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-author">
+        <strong>Claudia Ochieng</strong>
+        <span>CEO, True Beauty</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-left reveal">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="contact-title">Let's Work<br><em>Together</em></h2>
+    <p class="contact-desc">Ready to reclaim your time and grow your business with expert support? I'm available worldwide — remote. Let's book a discovery call and start building something great together.</p>
+  </div>
+  <div class="contact-right reveal">
+    <a href="tel:+254716013792" class="contact-item">
+      <div class="contact-icon">📞</div>
+      <div class="contact-info">
+        <strong>Phone</strong>
+        <span>+254 716 013 792</span>
+      </div>
+    </a>
+    <a href="mailto:eunicethiruva@gmail.com" class="contact-item">
+      <div class="contact-icon">✉️</div>
+      <div class="contact-info">
+        <strong>Email</strong>
+        <span>eunicethiruva@gmail.com</span>
+      </div>
+    </a>
+    <a href="https://linkedin.com/in/eunice-thiru-30b8873a6" target="_blank" class="contact-item">
+      <div class="contact-icon">💼</div>
+      <div class="contact-info">
+        <strong>LinkedIn</strong>
+        <span>linkedin.com/in/eunice-thiru-30b8873a6</span>
+      </div>
+    </a>
+    <div class="contact-item">
+      <div class="contact-icon">📍</div>
+      <div class="contact-info">
+        <strong>Location</strong>
+        <span>Nairobi, Kenya — Available Worldwide (Remote)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>Eunice Thiru</span> · Executive Virtual Assistant · Nairobi, Kenya</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
